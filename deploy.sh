@@ -4,25 +4,28 @@ set -Eeuo pipefail
 readonly repository_url="${REPOSITORY_URL:-git@github.com:tenshinohub/tokai-driver-web.git}"
 readonly branch="${DEPLOY_BRANCH:-main}"
 readonly script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-repository_root="$(git -C "$script_dir" rev-parse --show-toplevel 2>/dev/null)" || {
+repository_root="$(cd "$script_dir" && git rev-parse --show-toplevel 2>/dev/null)" || {
   echo "Error: deploy.sh must be run from a cloned Git repository." >&2
   exit 1
 }
 readonly repository_root
-readonly current_branch="$(git -C "$repository_root" branch --show-current)"
+readonly current_branch="$(cd "$repository_root" && git rev-parse --abbrev-ref HEAD)"
 
 if [[ "$current_branch" != "$branch" ]]; then
   echo "Error: expected branch '$branch', but the checkout is on '$current_branch'." >&2
   exit 1
 fi
 
-origin_url="$(git -C "$repository_root" remote get-url origin)"
+origin_url="$(cd "$repository_root" && git config --get remote.origin.url)" || {
+  echo "Error: the checkout does not have an 'origin' remote." >&2
+  exit 1
+}
 if [[ "$origin_url" != "$repository_url" ]]; then
   echo "Error: origin URL does not match the configured repository." >&2
   exit 1
 fi
 
-if [[ -n "$(git -C "$repository_root" status --porcelain --untracked-files=no)" ]]; then
+if [[ -n "$(cd "$repository_root" && git status --porcelain --untracked-files=no)" ]]; then
   echo "Error: tracked files have local changes. Commit or revert them before deploying." >&2
   exit 1
 fi
@@ -35,7 +38,7 @@ if [[ "$web_root" == "$repository_root" ]]; then
   exit 1
 fi
 
-git -C "$repository_root" pull --ff-only origin "$branch"
+(cd "$repository_root" && git pull --ff-only origin "$branch")
 
 mkdir -p "$web_root/profile"
 install -m 0644 "$repository_root/index.html" "$web_root/index.html"
