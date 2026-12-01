@@ -261,22 +261,6 @@ nav a[aria-current="page"] {
   box-shadow: 0 12px 36px rgb(68 47 74 / 4%);
 }
 
-.map-background {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border-radius: inherit;
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent 0%, transparent 20%, #000 52%, #000 78%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent 0%, transparent 20%, #000 52%, #000 78%, transparent 100%),
-    linear-gradient(0deg, transparent 0%, #000 24%, #000 76%, transparent 100%);
-  mask-composite: intersect;
-  pointer-events: none;
-}
-
 .map-background .maplibregl-canvas {
   outline: none;
   pointer-events: none;
