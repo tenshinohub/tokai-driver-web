@@ -57,6 +57,15 @@ if [[ -n "$(cd "$repository_root" && git status --porcelain --untracked-files=no
   exit 1
 fi
 
+if [[ ! -s "$repository_root/map-config.js" ]]; then
+  echo "Error: map-config.js is missing. Copy map-config.example.js to map-config.js and set your MapTiler API key." >&2
+  exit 1
+fi
+if grep -q 'YOUR_MAPTILER_API_KEY' "$repository_root/map-config.js"; then
+  echo "Error: replace the placeholder in map-config.js with your MapTiler API key." >&2
+  exit 1
+fi
+
 web_root_input="${WEB_ROOT:-./public_html}"
 mkdir -p "$web_root_input"
 web_root="$(cd -- "$web_root_input" && pwd)"
@@ -70,6 +79,8 @@ fi
 mkdir -p "$web_root/profile"
 install -m 0644 "$repository_root/index.html" "$web_root/index.html"
 install -m 0644 "$repository_root/style.css" "$web_root/style.css"
+install -m 0644 "$repository_root/map-background.js" "$web_root/map-background.js"
+install -m 0644 "$repository_root/map-config.js" "$web_root/map-config.js"
 install -m 0644 "$repository_root/profile/index.html" "$web_root/profile/index.html"
 
 echo "Deployed branch '$branch' to '$web_root'."

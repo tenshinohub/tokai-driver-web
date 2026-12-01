@@ -7,3 +7,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+# Public MapTiler API key configuration
+/map-config.js

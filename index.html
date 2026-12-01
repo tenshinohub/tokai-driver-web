@@ -6,6 +6,7 @@
   <meta name="description" content="東海オンエアの聖地巡りやイベント参加の記録をまとめています。">
   <title>東海ドライバー</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 </head>
 <body>
   <header class="site-header">
@@ -45,12 +46,14 @@
     </section>
 
     <section class="map-link" aria-labelledby="map-title">
+      <div class="map-background" aria-hidden="true"></div>
       <div>
         <p class="eyebrow">SPOT MAP</p>
         <h2 id="map-title">聖地巡りマップ</h2>
         <p>東海ドライバーが巡った聖地を地図でチェック。</p>
       </div>
       <a class="button" href="map/">マップを見る <span aria-hidden="true">↗</span></a>
+      <a class="map-attribution" href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener noreferrer">© MapTiler © OpenStreetMap contributors</a>
     </section>
   </main>
 
@@ -63,5 +66,8 @@
       <a href="https://x.com/tokai_driver" target="_blank" rel="noopener noreferrer">X</a>
     </div>
   </footer>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="map-config.js"></script>
+  <script src="map-background.js"></script>
 </body>
 </html>
