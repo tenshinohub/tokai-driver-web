@@ -68,8 +68,10 @@ fi
 (cd "$repository_root" && git pull --ff-only origin "$branch")
 
 mkdir -p "$web_root/profile"
+mkdir -p "$web_root/images"
 install -m 0644 "$repository_root/index.html" "$web_root/index.html"
 install -m 0644 "$repository_root/style.css" "$web_root/style.css"
 install -m 0644 "$repository_root/profile/index.html" "$web_root/profile/index.html"
+install -m 0644 "$repository_root/images/gsi20261202000806534.png" "$web_root/images/gsi20261202000806534.png"
 
 echo "Deployed branch '$branch' to '$web_root'."
