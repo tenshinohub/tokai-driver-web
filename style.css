@@ -221,13 +221,17 @@ nav a[aria-current="page"] {
 }
 
 .intro > p,
-.profile-link > p:not(.eyebrow),
+.profile-link p:not(.eyebrow),
 .page-heading > p:not(.eyebrow),
 .map-section > p:not(.eyebrow) {
   color: var(--muted);
 }
 
 .profile-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
   margin-bottom: 2rem;
   padding: clamp(1.5rem, 5vw, 3.5rem);
   border: 1px solid rgb(255 255 255 / 90%);
@@ -236,8 +240,8 @@ nav a[aria-current="page"] {
   box-shadow: 0 12px 36px rgb(68 47 74 / 4%);
 }
 
-.profile-link > p:not(.eyebrow) {
-  margin: 0.8rem 0 1.4rem;
+.profile-link p:not(.eyebrow) {
+  margin: 0.8rem 0 0;
 }
 
 .text-link {
@@ -483,10 +487,16 @@ nav a[aria-current="page"] {
     gap: 0.5rem;
   }
 
+  .profile-link,
   .map-link,
   .map-card {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .profile-link .button {
+    align-self: stretch;
+    justify-content: center;
   }
 
   .map-card .button {
